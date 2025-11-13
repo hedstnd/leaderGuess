@@ -1,0 +1,23 @@
+.statVal {
+	right: 20px;
+	transform:translateY(-1em);
+	position: absolute;
+}
+.first {
+	font-weight: bold;
+}
+body {
+	font-family: 'Arial', sans-serif;
+}
+
+@media only screen and (min-width: 768px) {
+	.statVal {
+		right: 75%;
+	}
+}
+@media (prefers-color-scheme: dark) {
+	body {
+		background-color: black;
+		color: white;
+	}
+}
