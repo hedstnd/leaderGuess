@@ -324,7 +324,13 @@ function displayBoard() {
 	while (ind < leaderboard.length) {
 		var player = document.createElement("li");
 		player.setAttribute("value",leaderboard[ind].rank);
-		player.innerHTML = "<div id=\"_"+leaderboard[ind].person.id+"\">"+leaderboard[ind].person.lastName+" &bull; "+leaderboard[ind].team.abbreviation+"</div><span class=\"statVal\">"+leaderboard[ind].value+"</span>";
+		player.innerHTML = "<div id=\"_"+leaderboard[ind].person.id+"\">"+leaderboard[ind].person.lastName+" &bull; ";
+		if (leaderboard[ind].numTeams != 1) {
+			player.innerHTML+= leaderboard[ind].numTeams+"TM";
+		} else {
+			player.innerHTML+= leaderboard[ind].team.abbreviation;
+		}
+		player.innerHTML+= "</div><span class=\"statVal\">"+leaderboard[ind].value+"</span>";
 		document.getElementById("rank").appendChild(player);
 		ind++;
 	}
@@ -334,7 +340,13 @@ function reveal() {
 	document.getElementById("yearAndStat").innerText = season + " " + statName;
 	var ind = 0;
 	while (leaderboard[ind].rank == 1) {
-		document.getElementById("_"+leaderboard[ind].person.id).innerHTML = document.getElementById("_"+leaderboard[ind].person.id).innerHTML.replaceAll("███████",leaderboard[ind].person.lastName + " &bull; " + leaderboard[ind].team.abbreviation);
+		var repText = leaderboard[ind].person.lastName + " &bull; ";
+		if (leaderboard[ind].numTeams > 1) {
+			repText+= leaderboard[ind].numTeams+"TM";
+		} else {
+			repText+= leaderboard[ind].team.abbreviation;
+		}
+		document.getElementById("_"+leaderboard[ind].person.id).innerHTML = document.getElementById("_"+leaderboard[ind].person.id).innerHTML.replaceAll("███████",);
 		ind++;
 	}
 }
