@@ -81,7 +81,7 @@ var allStats = [
     "playerPool": "all"
   },
   {
-    "leaderCategories": "hbp",
+    "leaderCategories": "hitByPitch",
     "stat": "Hit By Pitch",
     "statGroup": "hitting",
     "playerPool": "all"
@@ -287,12 +287,6 @@ var allStats = [
   {
     "leaderCategories": "hitsPer9Inn",
     "stat": "H/9 Innings",
-    "statGroup": "pitching",
-    "playerPool": "qualified"
-  },
-  {
-    "leaderCategories": "runsScoredPer9Inn",
-    "stat": "Runs Allowed/9 Innings",
     "statGroup": "pitching",
     "playerPool": "qualified"
   }
